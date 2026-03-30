@@ -1,5 +1,5 @@
 
-onload = () => {
+window.startFlowers = () => {
   const c = setTimeout(() => {
     document.body.classList.remove("not-loaded");
 
@@ -26,6 +26,10 @@ onload = () => {
     const bgm = document.getElementById('bgm');
     if (bgm) {
       bgm.currentTime = 58;
+      const playPromise = bgm.play();
+      if (playPromise !== undefined) {
+          playPromise.catch(error => console.log('Autoplay prevented', error));
+      }
       bgm.addEventListener('timeupdate', () => {
         if (bgm.currentTime >= 90) {
           bgm.pause();
@@ -81,7 +85,7 @@ onload = () => {
             }
           }
           appendNewTitle();
-        }, 3000);
+        }, 2000); // Jeda 2 detik
       }
     }
 

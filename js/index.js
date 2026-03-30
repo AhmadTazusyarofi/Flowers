@@ -1,4 +1,4 @@
-const title = document.querySelector('.title')
+const title = document.querySelector('.opening-title')
 
 // Create container for better responsive layout
 title.style.display = 'flex'
@@ -22,14 +22,14 @@ function animateText(textStr) {
     }
   }
 
-  const textElements = document.querySelectorAll('.title span');
+  const textElements = document.querySelectorAll('.opening-title span');
   textElements.forEach((element, idx) => {
     // Animasi mengetik berurutan tiap 0.1 detik
     element.style.animationDelay = `${idx * 0.1}s`;
   });
 }
 
-// Tampilkan teks awal
+// Tampilkan teks awal sesuai request
 animateText('Aku punya|sesuatu buat|kamu');
 
 const openBtn = document.querySelector('.btn');
@@ -40,13 +40,22 @@ if (openBtn) {
     // Sembunyikan container tombol
     openBtn.parentElement.style.display = 'none';
     
-    // Ganti animasi teks ke yang baru
-    animateText('Sebentar|yaa Cantik');
+    // Ganti animasi teks ke yang baru dan tempatkan kata Cantik di bawah
+    animateText('Sebentar ya|Cantik');
     
-    // Setelah beberapa detik, baru pindah halaman
+    // Memberikan waktu yang cukup agar animasi mengetik selesai (selesai sekitar 2.6 detik) 
+    // Jadi kita atur jeda menjadi 4.5 detik sebelum layar berganti
     setTimeout(() => {
-      window.location.href = openBtn.getAttribute('href');
-    }, 4500); // Tunggu sekitar 4.5 detik untuk membiarkan teks dianimasikan
+      document.getElementById('opening-container').style.display = 'none';
+      
+      const flowerContainer = document.getElementById('flower-container');
+      flowerContainer.style.display = 'flex';
+      
+      // Jalankan animasi bunga & teks I love you
+      if (typeof window.startFlowers === 'function') {
+        window.startFlowers();
+      }
+    }, 4500); // 4.5 detik jeda total
   });
 }
 
